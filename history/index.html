@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMA City — History</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --surface-0: #0b0e12;
+    --surface-1: #101418;
+    --surface-2: #171c22;
+    --line:      #232a33;
+    --text-primary:   #e8edf2;
+    --text-secondary: #9aa7b4;
+    --text-muted:     #64707c;
+    --accent:    #35c2b0;            /* the city's teal, chrome only */
+    --t-born:     #3987e5;
+    --t-deployed: #d95926;
+    --t-milestone:#199e70;
+    --t-facade:   #c98500;
+    --t-archived: #d55181;
+    --t-changelog:#9aa7b4;           /* neutral — bookkeeping, not a series */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface-0); color: var(--text-primary);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+  header h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: .3px; }
+  header h1 .tick { color: var(--accent); }
+  header p { margin: 0; color: var(--text-secondary); }
+  header a { color: var(--accent); text-decoration: none; }
+  header a:hover { text-decoration: underline; }
+
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0; }
+  .stat { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px;
+          padding: 12px 18px; min-width: 130px; }
+  .stat b { display: block; font-size: 24px; font-weight: 650; }
+  .stat span { color: var(--text-secondary); font-size: 12.5px; }
+
+  section h2 { font-size: 15px; color: var(--text-secondary); font-weight: 600;
+               text-transform: uppercase; letter-spacing: .8px; margin: 34px 0 10px; }
+
+  /* Monthly activity — single-series bars, doubles as the sparse-honest nav */
+  .months { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .month-row { display: grid; grid-template-columns: 84px 1fr 46px; gap: 10px; align-items: center;
+               padding: 2px 0; border: 0; background: none; width: 100%; text-align: left;
+               color: inherit; font: inherit; cursor: pointer; border-radius: 6px; }
+  .month-row:hover, .month-row.active { background: var(--surface-2); }
+  .month-row .lbl { color: var(--text-secondary); font-size: 12.5px; }
+  .month-row .bar { height: 14px; border-radius: 0 4px 4px 0; background: #3987e5; min-width: 2px; }
+  .month-row .n { color: var(--text-secondary); font-size: 12.5px; text-align: right; }
+  .months .hint { color: var(--text-muted); font-size: 12px; margin-top: 10px; }
+
+  /* City on this day */
+  .fold { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .fold input[type=date] { background: var(--surface-2); color: var(--text-primary);
+    border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: inherit; }
+  .fold .foldout { margin-top: 12px; color: var(--text-secondary); }
+  .fold .counts b { color: var(--text-primary); }
+  .fold .hoods { margin: 8px 0 0; padding: 0; list-style: none; display: grid;
+                 grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 18px; }
+  .fold .hoods li { font-size: 13px; }
+  .fold .hoods .n { color: var(--text-muted); }
+
+  /* Filters + legend (one row, labels always beside color) */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+          border-radius: 999px; border: 1px solid var(--line); background: var(--surface-1);
+          color: var(--text-secondary); font: inherit; font-size: 12.5px; cursor: pointer; }
+  .chip.on { color: var(--text-primary); border-color: var(--text-muted); background: var(--surface-2); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+
+  /* Ledger */
+  .day { margin: 0 0 18px; }
+  .day h3 { font-size: 13px; color: var(--text-secondary); font-weight: 600; margin: 0 0 6px;
+            border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .ev { display: flex; align-items: baseline; gap: 9px; padding: 2.5px 0; font-size: 13.5px; }
+  .ev .dot { position: relative; top: 0; }
+  .ev .type { color: var(--text-secondary); width: 86px; flex: 0 0 auto; font-size: 12.5px; }
+  .ev .who { color: var(--text-primary); }
+  .ev .hood { color: var(--text-muted); font-size: 12px; }
+  .conf { font-size: 10.5px; letter-spacing: .4px; text-transform: uppercase; color: var(--text-muted);
+          border: 1px solid var(--text-muted); border-radius: 4px; padding: 0 5px; margin-left: auto; flex: 0 0 auto; }
+  .conf.exact    { border-style: solid;  }
+  .conf.approx   { border-style: dashed; }
+  .conf.inferred { border-style: dotted; opacity: .8; }
+  .more { margin: 8px 0 0; }
+  .more button, .fold button { background: var(--surface-2); border: 1px solid var(--line);
+    color: var(--text-primary); border-radius: 6px; padding: 6px 14px; font: inherit; cursor: pointer; }
+
+  footer { margin-top: 44px; color: var(--text-muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+  footer code { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="tick">▮</span> SOMA City — History</h1>
+    <p>The public event record of the estate: every building's birth, deploys, milestones, and
+       demolitions, with honest confidence on every claim. <a href="/">← back to the city</a></p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <section>
+    <h2>City on this day</h2>
+    <div class="fold">
+      <label>Fold the event log to a date: <input type="date" id="foldDate"></label>
+      <button id="foldToday" style="margin-left:8px">today</button>
+      <div class="foldout" id="foldOut"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Activity by month <span style="text-transform:none;letter-spacing:0">— ticks only where history exists; click a month to filter the ledger</span></h2>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section>
+    <h2>The ledger</h2>
+    <div class="filters" id="filters"></div>
+    <div id="ledger"></div>
+    <div class="more"><button id="moreBtn">show more days</button></div>
+  </section>
+
+  <footer>
+    Derived from the estate's append-only event log (<code>entities.jsonl</code> + <code>events.jsonl</code>,
+    redacted at write to the curated public map — the full series never leaves the estate).
+    Confidence: <span class="conf exact">exact</span> = a recorded timestamp ·
+    <span class="conf approx">approx</span> = filesystem/git evidence ·
+    <span class="conf inferred">inferred</span> = name-matched from prose.
+    Prehistory before 2026-03 is bookended, not reconstructed.
+  </footer>
+</div>
+
+<script>
+const TYPES = [
+  { key:'born',      label:'born',      color:'var(--t-born)' },
+  { key:'deployed',  label:'deployed',  color:'var(--t-deployed)' },
+  { key:'milestone', label:'milestone', color:'var(--t-milestone)' },
+  { key:'facade-captured', label:'facade', color:'var(--t-facade)' },
+  { key:'archived',  label:'archived',  color:'var(--t-archived)' },
+  { key:'changelog', label:'changelog', color:'var(--t-changelog)' },
+];
+const tmap = Object.fromEntries(TYPES.map(t => [t.key, t]));
+const jsonl = txt => txt.split('\n').filter(Boolean).map(l => JSON.parse(l));
+const day = ts => ts.slice(0, 10);
+const month = ts => ts.slice(0, 7);
+
+async function main() {
+  const [entTxt, evTxt] = await Promise.all([
+    fetch('entities.jsonl').then(r => r.text()),
+    fetch('events.jsonl').then(r => r.text()),
+  ]);
+  const entities = jsonl(entTxt);
+  const events = jsonl(evTxt).sort((a, b) => b.ts.localeCompare(a.ts));
+  const byEid = Object.fromEntries(entities.map(e => [e.eid, e]));
+
+  // Stats
+  const days = new Set(events.map(e => day(e.ts)));
+  document.getElementById('stats').innerHTML = [
+    [entities.length, 'properties in the public record'],
+    [events.length, 'events'],
+    [days.size, 'days with history'],
+    [events.filter(e => e.confidence === 'exact').length, 'exact-confidence events'],
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+
+  // Months (sparse-honest: only months that have events)
+  const perMonth = new Map();
+  for (const e of events) perMonth.set(month(e.ts), (perMonth.get(month(e.ts)) || 0) + 1);
+  const months = [...perMonth.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  const maxM = Math.max(...months.map(m => m[1]));
+  let monthFilter = null;
+  const monthsEl = document.getElementById('months');
+  monthsEl.innerHTML = months.map(([m, n]) =>
+    `<button class="month-row" data-m="${m}" aria-label="filter to ${m} (${n} events)">
+       <span class="lbl">${m}</span><span class="bar" style="width:${(n / maxM) * 100}%"></span><span class="n">${n}</span>
+     </button>`).join('') +
+    `<div class="hint">Months with no row have no recorded history — the track is sparse on purpose.</div>`;
+  monthsEl.addEventListener('click', ev => {
+    const row = ev.target.closest('.month-row'); if (!row) return;
+    monthFilter = monthFilter === row.dataset.m ? null : row.dataset.m;
+    monthsEl.querySelectorAll('.month-row').forEach(r => r.classList.toggle('active', r.dataset.m === monthFilter));
+    shown = 30; renderLedger();
+  });
+
+  // Type filter chips (legend + filter in one; labels always present)
+  const active = new Set(TYPES.map(t => t.key));
+  const fEl = document.getElementById('filters');
+  fEl.innerHTML = TYPES.map(t =>
+    `<button class="chip on" data-t="${t.key}"><span class="dot" style="background:${t.color}"></span>${t.label}</button>`).join('');
+  fEl.addEventListener('click', ev => {
+    const chip = ev.target.closest('.chip'); if (!chip) return;
+    const k = chip.dataset.t;
+    active.has(k) && active.size > 1 ? active.delete(k) : active.add(k);
+    chip.classList.toggle('on', active.has(k));
+    shown = 30; renderLedger();
+  });
+
+  // Ledger grouped by day
+  let shown = 30;
+  const ledgerEl = document.getElementById('ledger');
+  function renderLedger() {
+    const filtered = events.filter(e => active.has(e.type) && (!monthFilter || month(e.ts) === monthFilter));
+    const byDay = new Map();
+    for (const e of filtered) {
+      if (!byDay.has(day(e.ts))) byDay.set(day(e.ts), []);
+      byDay.get(day(e.ts)).push(e);
+    }
+    const dayKeys = [...byDay.keys()];
+    ledgerEl.innerHTML = dayKeys.slice(0, shown).map(d => `
+      <div class="day"><h3>${d}</h3>${byDay.get(d).map(e => {
+        const ent = byEid[e.eid];
+        const t = tmap[e.type] || { label: e.type, color: 'var(--t-changelog)' };
+        return `<div class="ev"><span class="dot" style="background:${t.color}"></span>
+          <span class="type">${t.label}</span>
+          <span class="who">${ent ? ent.name : e.eid}</span>
+          <span class="hood">${ent && ent.neighborhood ? ent.neighborhood : ''}</span>
+          <span class="conf ${e.confidence}">${e.confidence}</span></div>`;
+      }).join('')}</div>`).join('') || '<p style="color:var(--text-muted)">No events match.</p>';
+    document.getElementById('moreBtn').style.display = dayKeys.length > shown ? '' : 'none';
+  }
+  document.getElementById('moreBtn').onclick = () => { shown += 30; renderLedger(); };
+  renderLedger();
+
+  // cityAt(t) — the same decay fold as the spine: 45d -> stale, 120d -> dark
+  const foldOut = document.getElementById('foldOut');
+  const foldDate = document.getElementById('foldDate');
+  function fold(tStr) {
+    const t = new Date(tStr + 'T23:59:59Z');
+    const state = new Map(); // eid -> {lastSeen, archived}
+    for (let i = events.length - 1; i >= 0; i--) {
+      const e = events[i];
+      if (new Date(e.ts) > t) break; // events sorted desc; iterate asc from the end
+      const s = state.get(e.eid) || { lastSeen: e.ts, archived: false, born: e.ts };
+      s.lastSeen = e.ts;
+      if (e.type === 'archived') s.archived = true;
+      state.set(e.eid, s);
+    }
+    let live = 0, stale = 0, dark = 0, archived = 0;
+    const hoods = new Map();
+    for (const [eid, s] of state) {
+      const ent = byEid[eid]; if (!ent) continue;
+      const ageDays = (t - new Date(s.lastSeen)) / 864e5;
+      if (s.archived) archived++;
+      else if (ageDays <= 45) live++;
+      else if (ageDays <= 120) stale++;
+      else dark++;
+      const h = ent.neighborhood || '(unplaced)';
+      hoods.set(h, (hoods.get(h) || 0) + 1);
+    }
+    const total = state.size;
+    foldOut.innerHTML = total === 0
+      ? `Nothing in the public record existed yet on ${tStr}.`
+      : `<div class="counts">On <b>${tStr}</b> the public city had <b>${total}</b> properties —
+         <b>${live}</b> live · <b>${stale}</b> stale · <b>${dark}</b> dark · <b>${archived}</b> archived
+         <span style="color:var(--text-muted)">(status = decay since last recorded event: 45d/120d)</span></div>
+         <ul class="hoods">${[...hoods.entries()].sort((a, b) => b[1] - a[1])
+           .map(([h, n]) => `<li>${h} <span class="n">— ${n}</span></li>`).join('')}</ul>`;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  foldDate.max = today; foldDate.value = today;
+  foldDate.onchange = () => foldDate.value && fold(foldDate.value);
+  document.getElementById('foldToday').onclick = () => { foldDate.value = today; fold(today); };
+  fold(today);
+}
+main().catch(err => {
+  document.getElementById('ledger').innerHTML = `<p style="color:var(--t-archived)">Failed to load history: ${err.message}</p>`;
+});
+</script>
+</body>
+</html>

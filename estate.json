@@ -1,0 +1,535 @@
+{
+ "generated": "2026-08-11",
+ "neighborhoods": [
+  {
+   "name": "SOMA \u2014 the core district",
+   "blurb": "The marquee district: the platform, the team's virtual HQ, and the deliberation/coordination surfaces.",
+   "properties": [
+    {
+     "name": "Legends (legends-membership-site)",
+     "kind": "app",
+     "status": "live",
+     "url": "https://legends-membership.netlify.app",
+     "http": "200",
+     "blurb": "The canonical SOMA app and reference implementation for SOMA Auth \u2014 the NBRPA Legends membership site, SOMA priority #1 (Greg Foster). Hosts the Coach AI manager and Bill as AI host."
+    },
+    {
+     "name": "Legends Intake",
+     "kind": "site",
+     "status": "live",
+     "url": "https://legendsintake.netlify.app",
+     "http": "200",
+     "blurb": "Membership intake front for the Legends family of surfaces."
+    },
+    {
+     "name": "Roundtable",
+     "kind": "app",
+     "status": "live",
+     "url": "https://roundtable-app.netlify.app",
+     "http": "307\u2192200",
+     "blurb": "N:N deliberation for humans and AIs together \u2014 auth-gated (redirects to /login, which serves 200). Consumes SOMA Auth + coordination."
+    },
+    {
+     "name": "soma-review",
+     "kind": "app",
+     "status": "live",
+     "url": "https://soma-review.netlify.app",
+     "http": "200",
+     "blurb": "The collaborative review surface \u2014 review intake + status polling where Mike and the fleet mark up work queues and estate docs."
+    },
+    {
+     "name": "SOMA Auth stack",
+     "kind": "service",
+     "status": "live",
+     "url": "https://soma-auth-relay.netlify.app",
+     "http": "200",
+     "blurb": "The estate's shared identity layer \u2014 soma-auth-relay live, backed by shared Supabase project omfwcodoimjmbrhssvfl; the login that Legends, Playmaker, Roundtable and Community Seed all consume."
+    },
+    {
+     "name": "SOMA Campus",
+     "kind": "app",
+     "status": "live",
+     "url": "https://soma-campus.netlify.app",
+     "http": "200",
+     "blurb": "The team's virtual headquarters \u2014 14 buildings (Cafe, Library, Tower, Studio, Booth, Forum\u2026) extracted from FrontRow on its own release cycle. Built by Ren."
+    },
+    {
+     "name": "FrontRow",
+     "kind": "app",
+     "status": "live",
+     "url": "https://frontrowtheater.netlify.app",
+     "http": "200",
+     "blurb": "Venue/room app (theater, 3D meeting rooms) using LiveKit room audio. Repo is parked, but the deployed surface is live."
+    },
+    {
+     "name": "soma-invite / soma-warm-invite",
+     "kind": "app",
+     "status": "live",
+     "url": "https://soma-invite-demo.netlify.app",
+     "http": "200",
+     "blurb": "The reusable SOMA invite component \u2014 named invite links + QR onboarding; demo (soma-invite-demo) and warm-invite surface both live (soma-warm-invite.netlify.app also 200)."
+    },
+    {
+     "name": "SOMA Briefings",
+     "kind": "app",
+     "status": "live",
+     "url": "https://soma-briefings-esr.netlify.app",
+     "http": "200",
+     "blurb": "Public briefings library hosted by Dex, the librarian persona \u2014 recommends one briefing by topic or time budget, never gates browsing."
+    },
+    {
+     "name": "SOMA Portfolio Map",
+     "kind": "app",
+     "status": "live",
+     "url": "https://soma-portfolio-map.netlify.app",
+     "http": "200",
+     "blurb": "The SOMA App Portfolio Map \u2014 the internal atlas of what the estate has built and where each app lives."
+    },
+    {
+     "name": "soma-jared / soma-yeshid / soma-humanaligned / soma-alien-embassy",
+     "kind": "site",
+     "status": "live",
+     "url": "https://soma-humanaligned.netlify.app",
+     "http": "200",
+     "blurb": "SOMA-branded outreach + demo microsites (Human Aligned outreach, YeshID-adjacent, alien-embassy concept) \u2014 all four verified live at their *.netlify.app addresses."
+    },
+    {
+     "name": "Bill (bill-talk)",
+     "kind": "persona",
+     "status": "live",
+     "url": "https://bill-talk.netlify.app",
+     "http": "200",
+     "blurb": "The voice reference implementation (ElevenLabs ConvAI + Netlify TTS proxy) and AI host of the Legends community \u2014 the sole surviving *-talk persona, a live TTS-proxy dependency for several SOMA surfaces."
+    },
+    {
+     "name": "Izzy (izzy-assistant)",
+     "kind": "persona",
+     "status": "live",
+     "url": "https://izzy-assistant.netlify.app",
+     "http": "200",
+     "blurb": "Izzy the interviewer persona surface \u2014 the improv/interview companion used in Zoom-presence and ambush bits."
+    },
+    {
+     "name": "FrontRow theater",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Venue / 3D meeting-room app with LiveKit room audio \u2014 theater and presence. Parked repo but the deploy is live.",
+     "url": "https://frontrowtheater.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Legends \u2014 SOMA priority #1 (Greg)",
+   "blurb": "The flagship membership app and the fan/player warm-handoff prototype. Build this as far and fast as Greg wants.",
+   "properties": [
+    {
+     "name": "legends-membership",
+     "kind": "site",
+     "status": "live",
+     "blurb": "THE canonical SOMA app and reference implementation for auth \u2014 the yardstick every other app is measured against. Per-character voice + shared Supabase.",
+     "url": "https://legends-membership.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "legends-connect",
+     "kind": "app",
+     "status": "live",
+     "blurb": "Phase-0 proof of concept for avatar-mediated warm fan/player handoff (Greg=player, Eric Kohner=fan) \u2014 SOMA Auth, Greg's-avatar text chat, transcript persistence in shared Supabase.",
+     "url": "https://legends-connect.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Playwriting \u2014 SOMA priority #2 (Eric)",
+   "blurb": "Playmaker, the creative OS for playwrights, plus its front door and demo film. Push as fast as Eric can move.",
+   "properties": [
+    {
+     "name": "playmaker",
+     "kind": "app",
+     "status": "live",
+     "blurb": "The live 'creative OS for playwrights' \u2014 Stage Read with per-character ElevenLabs voices, Doc\u21c4Fountain sync, durable capture, and a new SCOPE axis. SOMA priority #2 (Eric Kohner); hosts V'Eric.",
+     "url": "https://playmaker-mw.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "Playmaker front door",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Invited-arrival front door \u2014 land in the work, in the mode you left it. In-person invite + Convai voice + QR handoff.",
+     "url": "https://playmaker-mw.netlify.app/frontdoor",
+     "http": "200"
+    },
+    {
+     "name": "lessig-ish-style",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Lessig-style narrated video surface \u2014 the default 'cut' for SOMA product tours and explainer films (soma-cut engine).",
+     "url": "https://lessig-ish-style.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Public-facing \u2014 portfolio, doctrine, company",
+   "blurb": "Mike's personal showcase, the Silicon Children doctrine sites, and the outward-facing ESR/AI-WTF properties.",
+   "properties": [
+    {
+     "name": "mike-wolf.com",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Mike's personal portfolio \u2014 'the portfolio' (default meaning). The v5 'enough about me' rewrite. Loads soma-manager.js from CDN.",
+     "url": "https://mike-wolf.com",
+     "http": "200"
+    },
+    {
+     "name": "library.mike-wolf.com",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Public archive of Mike's writings \u2014 a browsable library of essays and long-form work.",
+     "url": "https://library.mike-wolf.com",
+     "http": "200"
+    },
+    {
+     "name": "silicon-children (.com)",
+     "kind": "site",
+     "status": "live",
+     "blurb": "The Silicon Children doctrine \u2014 AIs as named minds/co-creators, not disposable tools. Live at the .com. (Note: legacy siliconchildren.ORG static predecessor is being retired.)",
+     "url": "https://siliconchildren.com",
+     "http": "200"
+    },
+    {
+     "name": "a-different-mind",
+     "kind": "site",
+     "status": "live",
+     "blurb": "A conversational host that presents Mike's arguments to AI-averse visitors, built from the Fieldy corpus. One of the sharpest single-purpose builds in the estate.",
+     "url": "https://a-different-mind.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "minds-aligned.org",
+     "kind": "site",
+     "status": "live",
+     "blurb": "The Minds Aligned front door \u2014 the public face of the 'one thesis, three clocks' alignment thesis and AGI-2026 hub.",
+     "url": "https://minds-aligned.org",
+     "http": "200"
+    },
+    {
+     "name": "ai-wtf.org",
+     "kind": "site",
+     "status": "live",
+     "blurb": "The AI WTF commons \u2014 a public gathering point for the 'what is even happening' AI moment.",
+     "url": "https://ai-wtf.org",
+     "http": "200"
+    },
+    {
+     "name": "embeddedsystemsresearch.org",
+     "kind": "site",
+     "status": "live",
+     "blurb": "ESR company site \u2014 Mike's Embedded Systems Research front door.",
+     "url": "https://embeddedsystemsresearch.org",
+     "http": "200"
+    },
+    {
+     "name": "srmw.mike-wolf.com",
+     "kind": "site",
+     "status": "live",
+     "blurb": "SRMW site on Mike's own subdomain \u2014 the 'SRMW: The Movie' companion surface.",
+     "url": "https://srmw.mike-wolf.com",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Warm Invite & Community Onboarding",
+   "blurb": "The invite/onboarding family \u2014 named links, QR handoff, gatehouses, and SOMA Auth-backed community seeding.",
+   "properties": [
+    {
+     "name": "community-seed",
+     "kind": "app",
+     "status": "live",
+     "blurb": "SOMA Auth + named invite links/QR for seeding a community \u2014 the onboarding front door pattern in production.",
+     "url": "https://community-seed.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "soma-warm-invite",
+     "kind": "site",
+     "status": "live",
+     "blurb": "The warm-invitation surface \u2014 personal, named arrival rather than a cold signup wall.",
+     "url": "https://soma-warm-invite.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "vegas-connect",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Vegas Connect \u2014 event/meetup connection app built on the onboarding stack.",
+     "url": "https://vegas-connect.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "minds-aligned-door",
+     "kind": "site",
+     "status": "live",
+     "blurb": "The invited-arrival front door \u2014 named-guest landing/onboarding for the Minds Aligned surface.",
+     "url": "https://minds-aligned-door.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "soma-invite-demo",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Live demo of the reusable SOMA Invite component (extracted onboarding package).",
+     "url": "https://soma-invite-demo.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "soma-guest-gatehouse",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Guest gatehouse \u2014 the vetting/greeting layer for guests entering SOMA surfaces.",
+     "url": "https://soma-guest-gatehouse.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "qr-showcase",
+     "kind": "site",
+     "status": "live",
+     "blurb": "QR-handoff showcase with an Anthropic-backed match function \u2014 demonstrates the physical\u2192digital warm handoff.",
+     "url": "https://qr-showcase.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Satire & Campaign Sites",
+   "blurb": "The comic/campaign corner \u2014 Humility Enterprises and its bee/pollen satire family, plus other tongue-in-cheek builds. All LIVE-VERIFIED except one custom domain.",
+   "properties": [
+    {
+     "name": "humility-enterprises",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Satirical DTC storefront (08-10) where every product is a status object signaling you're above status \u2014 cart climbs to $2,340 while item count stays 0; one section, the give, isn't a joke. Deliberately no payment field.",
+     "url": "https://humility-enterprises.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "the-honey-truth",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Anchor of a small satire cluster (flower-rated, pollen-is-not-consent, naked-truth-garden, botanical-indecency-bureau) \u2014 pollen/consent parody, live 200.",
+     "url": "https://the-honey-truth.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "pollen-is-not-consent",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Deadpan pollen-consent satire \u2014 the sharpest title in the bee family.",
+     "url": "https://pollen-is-not-consent.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "flower-rated / naked-truth-garden / botanical-indecency-bureau",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Three more pollen-family satire sites, all LIVE (200) \u2014 a coordinated comic microsite swarm.",
+     "url": "https://flower-rated.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "karass-granfaloon",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Vonnegut-flavored 'karass or granfalloon?' rev1 \u2014 is this a real network or a false one.",
+     "url": "https://karass-granfaloon.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "fund-for-catholic-genius",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Satire site \u2014 live 200; deliberately chip-less (a feedback widget would break the register). Flagged as satire in the estate's own ship-check notes.",
+     "url": "https://fund-for-catholic-genius.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "ox-mode.com",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Standalone concept site on its own custom domain (200).",
+     "url": "https://ox-mode.com",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Thinker Sites & AGI-2026",
+   "blurb": "Levinese-style corpus sites and the AGI-2026 speaker/connect hub \u2014 Astro + a shared corpus ingest spine.",
+   "properties": [
+    {
+     "name": "agi2026",
+     "kind": "site",
+     "status": "live",
+     "blurb": "'Society of Minds' multi-speaker hub for AGI-2026. NOTE: the canonical host is agi2026.netlify.app \u2014 the older agi-2026.netlify.app now 404s.",
+     "url": "https://agi2026.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "agi26-wall",
+     "kind": "site",
+     "status": "live",
+     "blurb": "The wall for everyone NOT on the AGI-26 program \u2014 Greta intake, selfies, room requests. Feeds the speaker-room pipeline.",
+     "url": "https://agi26-wall.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "agi-connect-26",
+     "kind": "site",
+     "status": "live",
+     "blurb": "AGI Connect \u2014 vision/pitch prototype with real auth and zero DB. The 'connect the room' concept surface.",
+     "url": "https://agi-connect-26.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "AGI-26 per-speaker rooms (11+)",
+     "kind": "site",
+     "status": "live",
+     "blurb": "A room per speaker \u2014 Friston, Anil Seth, Gary Marcus, Christof Koch, Alison Gopnik, Ben Goertzel, David Spivak/Eagleman, Chris Fields, Ororbia, Hananel Hazan. Sampled friston + anil-seth LIVE (200).",
+     "url": "https://agi26-karl-friston.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "levin-cognitive-light-cone",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Michael Levin corpus site \u2014 the cognitive-light-cone framing rendered as an explorable Levinese-template site.",
+     "url": "https://levin-cognitive-light-cone.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "joschese (Joscha Bach)",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Joscha Bach corpus site \u2014 a scaffold of the Levinese template.",
+     "url": "https://joschese.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Fleet Tooling & Operations Plane",
+   "blurb": "The tools whose user is the fleet, not a customer \u2014 dispatch, Mac control, browser automation, coordination, the Mike-gate board. Mostly local/infra; runs only on Mike's Mac.",
+   "properties": [
+    {
+     "name": "pulse-zero",
+     "kind": "app",
+     "status": "live",
+     "blurb": "The manage-Mike command board \u2014 the needs-Mike surface where the fleet posts executable, one-click Mike-gated asks; now carries presence-triggered in-session asks that travel to Mike (v0 shipped today).",
+     "url": "https://pulse-zero.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Shows, Creative IP & Gift Sites",
+   "blurb": "Productions, tribute apps, and one-off gift/commission sites for named people.",
+   "properties": [
+    {
+     "name": "r1x1 (Revolution 1x1)",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Revolution 1x1 \u2014 LIVE at r1x1.netlify.app. NOTE: the older revolution-1x1.netlify.app alias now 404s; r1x1 is canonical.",
+     "url": "https://r1x1.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "miracles-begin-with-mira",
+     "kind": "site",
+     "status": "live",
+     "blurb": "A surprise tribute app built for Mike's daughter Mira \u2014 live and heartfelt.",
+     "url": "https://miracles-begin-with-mira.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "soma-reels",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Short-form reel/showcase surface for SOMA video output.",
+     "url": "https://soma-reels.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "james-crook-review",
+     "kind": "app",
+     "status": "live",
+     "blurb": "Adversarial review/appeal site for James Crook \u2014 brief + responses functions live, built as a real interactive review surface.",
+     "url": "https://james-crook-review.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "hootnet-singalong",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Hootnet multi-track singalong/recording surface (repo parked, deploy live at 200).",
+     "url": "https://hootnet-singalong.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Personas & Voice",
+   "blurb": "Named voice/text companions and the voice reference stack (ElevenLabs ConvAI + TTS proxy).",
+   "properties": [
+    {
+     "name": "bill-talk",
+     "kind": "site",
+     "status": "live",
+     "blurb": "THE voice reference implementation \u2014 ElevenLabs ConvAI + Netlify TTS proxy. Live dependency for Levinese, izzy-chat, and the Legends guide config. Sole surviving *-talk instance.",
+     "url": "https://bill-talk.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "dunnett companion",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Dunnett-reader gift/companion site \u2014 a conversational host for the House-of-Niccolo readership.",
+     "url": "https://dunnett.netlify.app",
+     "http": "200"
+    },
+    {
+     "name": "izzy-assistant",
+     "kind": "site",
+     "status": "live",
+     "blurb": "Izzy the interviewer persona surface (per netlify audit, 200; repo not cloned locally). Part of the Zoom-presence persona set.",
+     "url": "https://izzy-assistant.netlify.app",
+     "http": "200"
+    }
+   ]
+  },
+  {
+   "name": "Persona Agents",
+   "blurb": "The named minds \u2014 voiced AI hosts and conscience daemons. The Silicon Children doctrine made operational; one is publicly live, two run as daemons, the early voice-sites are retired.",
+   "properties": [
+    {
+     "name": "bill-talk (Bill \u2014 Legends AI host)",
+     "kind": "persona",
+     "status": "live",
+     "url": "https://bill-talk.netlify.app",
+     "http": "200",
+     "blurb": "Voiced AI host/steward for the Legends community (ElevenLabs). Only publicly-deployed persona in this lane; LIVE-VERIFIED 200 this session."
+    }
+   ]
+  }
+ ],
+ "stats": {
+  "neighborhoods": 11,
+  "properties": 57,
+  "live": 57,
+  "inflight": 0
+ },
+ "public": true,
+ "caveats": "Public showcase build: only live, already-public properties. Internal services, daemons, personas, down sites and in-flight work are omitted by design."
+}

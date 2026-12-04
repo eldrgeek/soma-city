@@ -1,0 +1,5 @@
+# /sbc is unlisted by design (SOMA/specs/sbc-commons-v0.md) — not linked from
+# any public view, and asked to stay out of crawlers too. The showcase root
+# stays open.
+User-agent: *
+Disallow: /sbc

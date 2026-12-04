@@ -1,0 +1,368 @@
+{
+  "generated": "2026-08-11",
+  "source": "curated public/estate.json (redacted overlay; see scripts/redact-embeddability.mjs)",
+  "totals": {
+    "unique_urls_checked": 51,
+    "blocked": 13,
+    "embeddable_now": 38
+  },
+  "properties": [
+    {
+      "url": "https://agi26-wall.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://frontrowtheater.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "CAUTION",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://fund-for-catholic-genius.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://legends-connect.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://legends-membership.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://lessig-ish-style.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://miracles-begin-with-mira.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://pulse-zero.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: DENY",
+      "recommendation": "DO-NOT-UNBLOCK",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://r1x1.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-auth-relay.netlify.app",
+      "embeddable": "NO",
+      "blocker": "CSP frame-ancestors 'none'",
+      "recommendation": "DO-NOT-UNBLOCK",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://soma-humanaligned.netlify.app",
+      "embeddable": "NO",
+      "blocker": "CSP frame-ancestors 'none'",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-review.netlify.app",
+      "embeddable": "NO",
+      "blocker": "CSP frame-ancestors 'none'",
+      "recommendation": "DO-NOT-UNBLOCK",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://vegas-connect.netlify.app",
+      "embeddable": "NO",
+      "blocker": "X-Frame-Options: SAMEORIGIN",
+      "recommendation": "UNBLOCK-SCOPED",
+      "facade": "content"
+    },
+    {
+      "url": "https://a-different-mind.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://agi-connect-26.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://agi2026.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://agi26-karl-friston.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://ai-wtf.org",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://bill-talk.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://community-seed.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://dunnett.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://embeddedsystemsresearch.org",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://flower-rated.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://hootnet-singalong.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://humility-enterprises.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://izzy-assistant.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://james-crook-review.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://joschese.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://karass-granfaloon.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://legendsintake.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://levin-cognitive-light-cone.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://library.mike-wolf.com",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://mike-wolf.com",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://minds-aligned-door.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://minds-aligned.org",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://ox-mode.com",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://playmaker-mw.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://playmaker-mw.netlify.app/frontdoor",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://pollen-is-not-consent.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://qr-showcase.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://roundtable-app.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "N/A-ALREADY-EMBEDDABLE",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://siliconchildren.com",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-briefings-esr.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-campus.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-guest-gatehouse.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-invite-demo.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-portfolio-map.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://soma-reels.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "login-wall"
+    },
+    {
+      "url": "https://soma-warm-invite.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://srmw.mike-wolf.com",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    },
+    {
+      "url": "https://the-honey-truth.netlify.app",
+      "embeddable": "YES",
+      "blocker": "none",
+      "recommendation": "NO-ACTION",
+      "facade": "content"
+    }
+  ]
+}
